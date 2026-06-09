@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Datasets (large files, download separately)
+datasets/
+
+# Experiment outputs
+experiments/results/
+experiments/checkpoints/
+*.log
+
+# Model caches
+.cache/
+huggingface/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archives
+*.tar.gz
+*.zip

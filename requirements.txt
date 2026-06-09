@@ -1,0 +1,59 @@
+# =============================================================================
+# Synthetic Evaluation Framework — Cloud Deployment Dependencies
+# =============================================================================
+# Usage:
+#   pip install -r requirements.txt
+#   # Or for CUDA 12.1 on AutoDL:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+# =============================================================================
+
+# Core
+numpy>=1.24.0,<2.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tqdm>=4.65.0
+
+# Deep Learning (install torch/torchvision separately for CUDA match)
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.40.0
+datasets>=2.18.0
+sentence-transformers>=2.6.0
+tokenizers>=0.15.0
+accelerate>=0.28.0
+bitsandbytes>=0.42.0           # 4-bit quantization for Mistral-7B/Llama
+safetensors>=0.4.0             # safe model loading for transformers
+
+# Image Generation
+diffusers>=0.25.0               # DDPM, Latent Diffusion, VAE
+timm>=0.9.12                    # ViT, EfficientNet classifiers
+clean-fid>=0.1.35               # FID computation
+# torch-fidelity>=0.3.0         # optional image quality metrics (requires specific torch)
+
+# Tabular Generators
+sdv>=1.12.0                     # CTGAN, TVAE
+# be_great>=0.1.0               # GReaT (optional, falls back to CTGAN)
+xgboost>=2.0.0
+
+# Text Generation (LLMs)
+# vllm>=0.4.0                   # optional, for fast LLM inference
+
+# BERTScore
+bert-score>=0.3.13
+
+# Time Series
+sktime>=0.28.0
+tsai>=0.3.5                     # TCN/ROCKET implementations
+
+# Wasserstein / Optimal Transport
+POT>=0.9.0
+
+# Utilities
+pyyaml>=6.0
+joblib>=1.3.0
+psutil>=5.9.0
+huggingface_hub>=0.20.0         # model download resume
