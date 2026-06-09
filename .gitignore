@@ -36,6 +36,10 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
+# Paper and figures (pre-submission)
+paper_revised_v12.md
+figures/
+
 # Archives
 *.tar.gz
 *.zip
