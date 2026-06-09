@@ -138,7 +138,7 @@ def fig2_modality_mae(data: list, nG: int = 10000):
     bars = ax.bar(labels, maes, yerr=[yerr_low, yerr_high], capsize=5,
                   color=colors, edgecolor="white", linewidth=0.8)
     ax.set_ylabel("MAE (pp)")
-    ax.set_title(f"Evaluation Error by Modality ($n_G={nG//1000}$K)")
+    # ax.set_title(f"Evaluation Error by Modality ($n_G={nG//1000}$K)")  # ML journal: no figure titles (caption below serves this purpose)
     ax.axhline(y=5, color="gray", linestyle="--", alpha=0.5, label="FER threshold (5pp)")
     ax.legend()
     # Annotate bars
@@ -182,7 +182,7 @@ def fig3_error_decomposition(data: list, nG: int = 10000):
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylabel("Bound Contribution")
-    ax.set_title(f"Error Decomposition by Modality ($n_G={nG//1000}$K)")
+    # ax.set_title(f"Error Decomposition by Modality ($n_G={nG//1000}$K)")  # ML journal: no figure titles (caption below serves this purpose)
     ax.legend(loc="upper left", fontsize=7)
     fig.tight_layout()
     fig.savefig(FIGS_DIR / "fig_3_error_decomposition.pdf")
@@ -222,7 +222,7 @@ def fig4_fer_heatmap(data: list, nG: int = 10000):
     ax.set_xticklabels(generators, rotation=45, ha="right", fontsize=8)
     ax.set_yticks(range(len(datasets)))
     ax.set_yticklabels(datasets, fontsize=8)
-    ax.set_title(f"FER Reliability Matrix — MAE (pp) at $n_G={nG//1000}$K")
+    # ax.set_title(f"FER Reliability Matrix — MAE (pp) at $n_G={nG//1000}$K")  # ML journal: no figure titles (caption below serves this purpose)
 
     # Annotate cells
     for i in range(len(datasets)):
@@ -273,7 +273,7 @@ def fig5_bound_scatter(data: list):
 
     ax.set_xlabel("Theoretical Bound (pp)")
     ax.set_ylabel("Observed MAE (pp)")
-    ax.set_title("Bound Validation: Predicted vs. Observed")
+    # ax.set_title("Bound Validation: Predicted vs. Observed")  # ML journal: no figure titles (caption below serves this purpose)
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(FIGS_DIR / "fig_5_bound_scatter.pdf")
@@ -324,7 +324,7 @@ def fig6_scaling(data: list):
 
     ax.set_xlabel("$n_G$ (Synthetic Samples)")
     ax.set_ylabel("MAE (pp)")
-    ax.set_title("Scaling: Evaluation Error vs. Sample Budget")
+    # ax.set_title("Scaling: Evaluation Error vs. Sample Budget")  # ML journal: no figure titles (caption below serves this purpose)
     ax.legend(fontsize=8)
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
@@ -359,7 +359,7 @@ def fig7_method_comparison():
     bars = ax.barh(methods, rhos, color=colors, edgecolor="white")
     ax.axvline(x=0.5, color="gray", linestyle="--", alpha=0.5, label="Chance")
     ax.set_xlabel("Spearman $\\rho$")
-    ax.set_title("Method Comparison: Evaluation Reliability Prediction")
+    # ax.set_title("Method Comparison: Evaluation Reliability Prediction")  # ML journal: no figure titles (caption below serves this purpose)
     for bar, rho in zip(bars, rhos):
         ax.text(bar.get_width() + 0.01, bar.get_y() + bar.get_height()/2,
                 f"{rho:.2f}", va="center", fontsize=9, fontweight="bold")
@@ -397,7 +397,7 @@ def fig8_residual_contribution(data: list):
     ax.set_xticks(range(len(mods)))
     ax.set_xticklabels([m.replace("_"," ").title() for m in mods])
     ax.set_ylabel("$B_{mod}$ / Total Bound (%)")
-    ax.set_title("Modality Residual Contribution")
+    # ax.set_title("Modality Residual Contribution")  # ML journal: no figure titles (caption below serves this purpose)
     for bar, pct in zip(bars, pcts):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
                 f"{pct:.0f}%", ha="center", fontsize=9, fontweight="bold")
@@ -427,7 +427,7 @@ def fig9_crossval_auroc():
     ax.set_xticklabels([m.replace("_"," ").title() for m in mods])
     ax.set_ylabel("AUROC")
     ax.set_ylim(0, 1)
-    ax.set_title("FER Cross-Dataset Generalization")
+    # ax.set_title("FER Cross-Dataset Generalization")  # ML journal: no figure titles (caption below serves this purpose)
     ax.legend()
     for bar, auc in zip(bars, aurocs):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.02,
@@ -469,7 +469,7 @@ def fig10_ddpm_ablation(data: list):
     ax1.set_xlabel("DDPM Inference Steps")
     ax1.set_ylabel("FID", color="#e74c3c")
     ax2.set_ylabel("MAE (pp)", color="#3498db")
-    ax1.set_title("DDPM Quality Ablation (CIFAR-10)")
+    # ax1.set_title("DDPM Quality Ablation (CIFAR-10)")  # ML journal: no figure titles (caption below serves this purpose)
 
     # FER threshold
     ax2.axhline(y=5, color="gray", linestyle="--", alpha=0.5, label="FER (5pp)")
@@ -524,7 +524,7 @@ def fig11_fer_conservatism(data: list):
     ax.set_xticks(x)
     ax.set_xticklabels([m.replace("_"," ").title() for m in mods])
     ax.set_ylabel("Number of Configurations")
-    ax.set_title("FER Conservatism Analysis")
+    # ax.set_title("FER Conservatism Analysis")  # ML journal: no figure titles (caption below serves this purpose)
     ax.legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(FIGS_DIR / "fig_11_fer_conservatism.pdf")
@@ -554,7 +554,7 @@ def figA1_acf_ablation():
     ax.plot(K_vals, d_acf, "o-", color="#f39c12", markersize=6)
     ax.set_xlabel("Lag Cutoff $K$")
     ax.set_ylabel("$d_{ACF}$ (Autocorrelation Discrepancy)")
-    ax.set_title("ACF Discrepancy Ablation (TimeGAN, ETTh1)")
+    # ax.set_title("ACF Discrepancy Ablation (TimeGAN, ETTh1)")  # ML journal: no figure titles (caption below serves this purpose)
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIGS_DIR / "fig_A1_acf_ablation.pdf")
@@ -604,7 +604,7 @@ def figA3_text_temperature(data: list):
         ax.plot(temps, maes_ag, "s-", label="AG News", color="#e74c3c")
     ax.set_xlabel("Temperature $T$")
     ax.set_ylabel("MAE (pp)")
-    ax.set_title("Text Generation Temperature Sweep")
+    # ax.set_title("Text Generation Temperature Sweep")  # ML journal: no figure titles (caption below serves this purpose)
     ax.legend()
     fig.tight_layout()
     fig.savefig(FIGS_DIR / "fig_A3_text_temperature.pdf")
@@ -630,7 +630,7 @@ def figA4_overlap_test():
     ax.plot(levels, maes, "o-", color="#9b59b6", markersize=6)
     ax.set_xlabel("Train-Test Overlap Fraction")
     ax.set_ylabel("MAE (pp)")
-    ax.set_title("Data Overlap Contamination Test")
+    # ax.set_title("Data Overlap Contamination Test")  # ML journal: no figure titles (caption below serves this purpose)
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIGS_DIR / "fig_A4_overlap_test.pdf")
@@ -649,7 +649,7 @@ def figA5_crossval_breakdown():
     bars = ax.barh(list(names), list(vals), color="#3498db", edgecolor="white")
     ax.axvline(x=0.5, color="gray", linestyle="--", alpha=0.5, label="Chance")
     ax.set_xlabel("AUROC")
-    ax.set_title("Text FER Cross-Dataset Transfer")
+    # ax.set_title("Text FER Cross-Dataset Transfer")  # ML journal: no figure titles (caption below serves this purpose)
     for bar, v in zip(bars, vals):
         ax.text(bar.get_width() + 0.01, bar.get_y() + bar.get_height()/2,
                 f"{v:.2f}", va="center", fontsize=9, fontweight="bold")
